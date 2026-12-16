@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Al-Hadim mark">
+  <path fill="#2759f7" d="M32 2 59 17v30L32 62 5 47V17Z"/>
+  <path fill="#1940c9" d="M32 2v22L13 35 5 17Z"/>
+  <path fill="#3979ff" d="M32 2 59 17 51 35 32 24Z"/>
+  <path fill="#1239ba" d="M5 17 13 35l19 11v16L5 47Z"/>
+  <path fill="#1a46dc" d="m59 17-8 18-19 11v16l27-15Z"/>
+  <path fill="#75b4ff" d="m32 18 14 8v16l-14 8-14-8V26Z"/>
+  <path fill="#4b91ff" d="m32 18 14 8-14 8-14-8Z"/>
+  <path fill="#2768ed" d="m18 26 14 8v16l-14-8Z"/>
+  <path fill="#3b7cff" d="m46 26-14 8v16l14-8Z"/>
+</svg>

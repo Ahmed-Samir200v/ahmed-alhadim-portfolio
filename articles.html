@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <meta name="robots" content="index, follow">
+  <title>Articles &amp; Technical Notes — Ahmed Alhadim</title>
+  <meta name="description" content="Articles and technical notes by Ahmed Alhadim on XR environments, Unity URP pipelines, real-time 3D optimization, and art direction.">
+  <link rel="canonical" href="https://alhadim.studio/articles.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ahmed Alhadim">
+  <meta property="og:title" content="Articles &amp; Technical Notes — Ahmed Alhadim">
+  <meta property="og:description" content="Writing on XR spatial design, Unity URP real-time pipelines, and 3D art leadership.">
+  <meta property="og:image" content="assets/blue-portal.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Articles &amp; Technical Notes — Ahmed Alhadim">
+  <meta name="twitter:description" content="Writing on XR spatial design, Unity URP real-time pipelines, and 3D art leadership.">
+  <meta name="twitter:image" content="assets/blue-portal.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Ahmed Alhadim — Articles & Technical Notes",
+    "description": "Writing on XR environments, real-time 3D pipelines, Unity URP, and technical art leadership.",
+    "author": {
+      "@type": "Person",
+      "name": "Ahmed Alhadim",
+      "jobTitle": "3D Art Manager, XR Designer & Technical Art Lead"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/alhadim-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site-config.js"></script>
+  <script defer src="articles-data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="wordmark" href="index.html" aria-label="Ahmed Alhadim — Home">
+      <span class="vertex-name" data-vertex-text="AHMED ALHADIM">AHMED ALHADIM<span class="v-dot">.</span></span>
+    </a>
+    <div class="header-right">
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#work" data-label="Work"><span>Work</span></a>
+        <a href="articles.html" class="is-active" data-label="Articles"><span>Articles</span></a>
+        <a href="index.html#process" data-label="Process"><span>Process</span></a>
+        <a href="index.html#contact" data-label="Contact"><span>Contact</span></a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-label">Menu</span>
+        <span class="menu-glyph" aria-hidden="true">◆</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="articles-hero" aria-labelledby="articles-title">
+      <div class="wrap">
+        <p class="section-index mono"><span class="square"></span> JOURNAL · TECHNICAL NOTES</p>
+        <h1 id="articles-title" class="display">WRITING &amp;<br><em>NOTES</em><span class="period">.</span></h1>
+        <p class="articles-lede">
+          Field notes on real-time 3D environments, standalone XR optimization, Unity URP pipelines, and leading creative teams. Edit or add articles anytime in <code>articles-data.js</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="articles-section section-pad" aria-label="Articles list">
+      <div class="wrap">
+        <div class="articles-toolbar">
+          <div class="work-filters" role="group" aria-label="Filter articles by topic">
+            <button type="button" class="filter-btn is-active" data-article-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-article-filter="xr" aria-pressed="false">XR &amp; Spatial</button>
+            <button type="button" class="filter-btn" data-article-filter="direction" aria-pressed="false">Art Direction</button>
+            <button type="button" class="filter-btn" data-article-filter="pipeline" aria-pressed="false">Pipeline &amp; URP</button>
+          </div>
+          <span class="mono muted">CLICK ANY ENTRY TO READ</span>
+        </div>
+
+        <div class="article-list" id="article-list" data-article-list></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Editorial Article Reader Modal -->
+  <div class="reader-modal" id="reader-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="reader-title">
+    <div class="reader-inner">
+      <div class="reader-top">
+        <span class="mono muted" data-reader-kicker>01 / XR &amp; SPATIAL</span>
+        <button type="button" class="lightbox-close" data-reader-close>Close ×</button>
+      </div>
+      <h2 id="reader-title" class="reader-title display" data-reader-title>Article Title</h2>
+      <div class="reader-meta-line mono" data-reader-meta></div>
+      <div class="reader-body" data-reader-body></div>
+    </div>
+  </div>
+
+  <footer class="site-footer wrap mono">
+    <span>© <span data-year>2026</span> AHMED ALHADIM</span>
+    <span>LOCAL PREVIEW · RIGHTS PENDING</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
