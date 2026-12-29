@@ -428,7 +428,7 @@
             <span>AHMED ALHADIM — XR DESIGNER &amp; 3D ART LEAD</span>
           </div>
           <nav class="menu-links" aria-label="Full index">
-            <a href="index.html#work"><span class="menu-row-left"><small>01</small><strong>Work (11)</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
+            <a href="index.html#work"><span class="menu-row-left"><small>01</small><strong>Work (13)</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
             <a href="index.html#about"><span class="menu-row-left"><small>02</small><strong>About</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
             <a href="articles.html"><span class="menu-row-left"><small>03</small><strong>Articles</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
             <a href="index.html#process"><span class="menu-row-left"><small>04</small><strong>Pipeline</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
@@ -921,13 +921,8 @@
       link.setAttribute('rel', 'noopener noreferrer');
       link.classList.remove('is-pending');
     } else {
-      link.classList.add('is-pending');
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const orig = link.textContent;
-        link.textContent = `Add ${key} URL in site-config.js`;
-        setTimeout(() => { link.textContent = orig; }, 2200);
-      });
+      // No URL configured yet: keep the link out of the public page
+      link.remove();
     }
   });
 
