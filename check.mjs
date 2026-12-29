@@ -7,7 +7,7 @@ const errors = [];
 for (const page of pages) {
   const html = await readFile(join(root, page), 'utf8');
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
-  for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+  for (const match of html.replace(/<base[^>]*>/, '').matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const value = match[1].replaceAll('&amp;', '&');
     if (/^(https?:|mailto:|tel:|data:)/.test(value)) continue;
     const [pathname, hash] = value.split('#');
@@ -19,6 +19,12 @@ for (const page of pages) {
       const targetHtml = pathname ? await readFile(target, 'utf8') : html;
       const targetIds = pathname ? new Set([...targetHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1])) : ids;
       if (!targetIds.has(hash)) errors.push(`${page}: missing anchor: ${value}`);
+    }
+  }
+  for (const match of html.matchAll(/\bsrcset="([^"]+)"/g)) {
+    for (const item of match[1].split(',')) {
+      const src = item.trim().split(' ')[0];
+      try { await stat(join(root, src)); } catch { errors.push(`${page}: missing srcset image: ${src}`); }
     }
   }
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);

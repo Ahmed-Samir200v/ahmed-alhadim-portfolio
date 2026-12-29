@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <meta name="robots" content="index, follow">
+  <title>PBR Texturing Workflow: Substance Painter to Unity | Ahmed Alhadim</title>
+  <meta name="description" content="A complete guide to creating photorealistic PBR materials in Substance Painter and implementing them efficiently in Unity for real-time rendering.">
+  <link rel="canonical" href="https://alhadim-xr-portfolio.vercel.app/pbr-texturing-workflow-substance-unity.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ahmed Alhadim">
+  <meta property="og:title" content="PBR Texturing Workflow for Real-Time 3D: From Substance Painter to Unity">
+  <meta property="og:description" content="A complete guide to creating photorealistic PBR materials in Substance Painter and implementing them efficiently in Unity for real-time rendering.">
+  <meta property="og:url" content="https://alhadim-xr-portfolio.vercel.app/pbr-texturing-workflow-substance-unity.html">
+  <meta property="og:image" content="https://alhadim-xr-portfolio.vercel.app/assets/og/home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PBR Texturing Workflow for Real-Time 3D: From Substance Painter to Unity">
+  <meta name="twitter:description" content="A complete guide to creating photorealistic PBR materials in Substance Painter and implementing them efficiently in Unity for real-time rendering.">
+  <meta name="twitter:image" content="https://alhadim-xr-portfolio.vercel.app/assets/og/home.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"PBR Texturing Workflow for Real-Time 3D: From Substance Painter to Unity","description":"A complete guide to creating photorealistic PBR materials in Substance Painter and implementing them efficiently in Unity for real-time rendering.","image":"https://alhadim-xr-portfolio.vercel.app/assets/og/home.jpg","datePublished":"2026-01-08","wordCount":741,"keywords":"PBR, Substance Painter, Unity, Texturing, Materials","inLanguage":"en","mainEntityOfPage":"https://alhadim-xr-portfolio.vercel.app/pbr-texturing-workflow-substance-unity.html","author":{"@type":"Person","@id":"https://alhadim-xr-portfolio.vercel.app/#person","name":"Ahmed Alhadim","jobTitle":"Senior 3D Artist, XR Designer & 3D Team Lead","url":"https://alhadim-xr-portfolio.vercel.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alhadim-xr-portfolio.vercel.app/"},{"@type":"ListItem","position":2,"name":"Articles","item":"https://alhadim-xr-portfolio.vercel.app/articles.html"},{"@type":"ListItem","position":3,"name":"PBR Texturing Workflow for Real-Time 3D: From Substance Painter to Unity"}]}]}</script>
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/alhadim-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.preloader{display:none}.reveal,.mask-line>span{opacity:1!important;transform:none!important}</style></noscript>
+  <script defer src="site-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="wordmark" href="index.html" aria-label="Ahmed Alhadim — Home">
+      <span class="vertex-name" data-vertex-text="AHMED ALHADIM">AHMED ALHADIM<span class="v-dot">.</span></span>
+    </a>
+    <div class="header-right">
+      <nav class="nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html#work" data-label="Work"><span>Work</span></a>
+        <a href="articles.html" class="is-active" data-label="Articles"><span>Articles</span></a>
+        <a href="index.html#process" data-label="Process"><span>Process</span></a>
+        <a href="index.html#contact" data-label="Contact"><span>Contact</span></a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-label">Menu</span>
+        <span class="menu-glyph" aria-hidden="true">◆</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article-page">
+      <div class="reader-inner">
+        <div class="reader-top">
+          <a class="inline-link" href="articles.html">← All articles</a>
+          <span class="mono muted">3D Art</span>
+        </div>
+        <h1 class="reader-title display">PBR Texturing Workflow for Real-Time 3D: From Substance Painter to Unity</h1>
+        <div class="reader-meta-line mono"><span>By Ahmed Alhadim</span><time datetime="2026-01-08">Jan 8, 2026</time><span>10 min read</span></div>
+        <div class="reader-body">
+<p>Physically Based Rendering (PBR) has become the industry standard for creating realistic materials in real-time 3D applications. Understanding the complete workflow from texture creation to engine implementation is crucial for any 3D artist working in games or XR.</p>
+<h2>Understanding PBR Principles</h2>
+<p>PBR is based on real-world physics of how light interacts with surfaces. The core principle is <strong>energy conservation</strong>—a surface can&#39;t reflect more light than it receives.</p>
+<h3>The PBR Maps</h3>
+<p>A standard PBR material consists of:</p>
+<ol>
+<li><strong>Albedo (Base Color)</strong>: The raw color without lighting information</li>
+<li><strong>Metallic</strong>: Defines whether a surface is metal (1.0) or non-metal (0.0)</li>
+<li><strong>Roughness</strong>: Surface microsurface detail (0.0 = mirror, 1.0 = completely diffuse)</li>
+<li><strong>Normal</strong>: Surface detail without adding geometry</li>
+<li><strong>Ambient Occlusion</strong>: Soft shadows in crevices</li>
+<li><strong>Height/Displacement</strong>: Optional, for parallax effects</li>
+</ol>
+<h2>Substance Painter Workflow</h2>
+<h3>1. Model Preparation</h3>
+<p>Before importing to Substance Painter:</p>
+<ul>
+<li><strong>Clean topology</strong>: Ensure good edge flow and quad-based geometry</li>
+<li><strong>Proper UVs</strong>: No overlapping UVs (unless for symmetry), good texel density</li>
+<li><strong>Baked maps</strong>: Bake AO, curvature, and normal maps from high-poly to low-poly</li>
+</ul>
+<h3>2. Base Material Setup</h3>
+<p>Start with smart materials as a foundation, then customize:</p>
+<ul>
+<li>Choose appropriate base material (metal, plastic, concrete, etc.)</li>
+<li>Adjust roughness values to match reference images</li>
+<li>Set metallic values correctly (0 for non-metals, 1 for metals)</li>
+</ul>
+<h3>3. Layering and Detail</h3>
+<p>Build complexity through layers:</p>
+<ul>
+<li><strong>Base layer</strong>: Overall material properties</li>
+<li><strong>Wear layer</strong>: Edge wear, scratches using curvature masks</li>
+<li><strong>Dirt layer</strong>: Ambient occlusion-driven grime accumulation</li>
+<li><strong>Detail layer</strong>: Fine surface imperfections</li>
+</ul>
+<p><strong>Pro tip</strong>: Use anchor points to reference masks across layers for consistency.</p>
+<h3>4. Color Variation</h3>
+<p>Avoid uniform colors—real materials have variation:</p>
+<ul>
+<li>Add subtle color variation using grunge maps</li>
+<li>Use curvature to add edge highlighting</li>
+<li>Implement dirt/dust accumulation in recesses</li>
+<li>Add color ID-based variation for different material zones</li>
+</ul>
+<h3>5. Export Settings for Unity</h3>
+<p>Critical export settings:</p>
+<ul>
+<li><strong>Texture size</strong>: 2048x2048 for hero assets, 1024x1024 for standard props</li>
+<li><strong>Format</strong>: PNG for albedo, PNG/TGA for other maps</li>
+<li><strong>Configuration</strong>: Unity HDRP or URP (depending on your pipeline)</li>
+<li><strong>Padding</strong>: Dilation + transparent for proper mipmap generation</li>
+</ul>
+<h2>Unity Implementation</h2>
+<h3>1. Texture Import Settings</h3>
+<p>Proper import settings are crucial for performance:</p>
+<pre tabindex="0"><code>Albedo Map:
+- sRGB: ON
+- Compression: High Quality (BC7)
+- Mipmaps: ON
+- Max Size: 2048
+
+Metallic/Roughness/AO (packed):
+- sRGB: OFF
+- Compression: Normal Quality (BC5)
+- Mipmaps: ON
+
+Normal Map:
+- Texture Type: Normal Map
+- Compression: Normal Quality (BC5)
+- Mipmaps: ON
+</code></pre>
+<h3>2. Material Setup</h3>
+<p>In Unity&#39;s Standard Shader or URP/HDRP Lit shader:</p>
+<ol>
+<li>Assign albedo to Base Map</li>
+<li>Assign normal map to Normal Map</li>
+<li>If using packed textures, assign to Metallic/Smoothness</li>
+<li>Adjust smoothness slider (remember: Smoothness = 1 - Roughness)</li>
+<li>Enable emission if needed</li>
+</ol>
+<h3>3. Performance Optimization</h3>
+<ul>
+<li><strong>Texture atlasing</strong>: Combine multiple materials into single texture sheets</li>
+<li><strong>Compression</strong>: Always use compressed formats (BC7/BC5)</li>
+<li><strong>Mipmaps</strong>: Essential for performance and visual quality at distance</li>
+<li><strong>Texture streaming</strong>: Enable for large scenes with many textures</li>
+</ul>
+<h2>Real-World Example: VR Biology Lab</h2>
+<p>In the VR Biology Lab project, I created 40+ unique PBR materials for laboratory equipment:</p>
+<ul>
+<li><strong>Stainless steel</strong>: High metallic (0.95), low roughness (0.2), subtle scratches</li>
+<li><strong>Plastic casings</strong>: Zero metallic, medium roughness (0.5), color variation</li>
+<li><strong>Glass beakers</strong>: Custom transparent shader with thickness-based refraction</li>
+<li><strong>Wooden tables</strong>: Detailed wood grain in normal map, AO-driven wear</li>
+</ul>
+<p>The entire lab runs at 72Hz on Quest 2 with these optimized PBR materials.</p>
+<h2>Common Mistakes to Avoid</h2>
+<ol>
+<li><strong>Too much roughness variation</strong>: Keep it subtle</li>
+<li><strong>Incorrect metallic values</strong>: Most materials are either 0 or 1, rarely in between</li>
+<li><strong>Overly bright albedo</strong>: Keep albedo values between 50-240 (sRGB)</li>
+<li><strong>Ignoring energy conservation</strong>: Rougher surfaces should have broader highlights</li>
+<li><strong>No color variation</strong>: Real materials always have subtle color shifts</li>
+</ol>
+<h2>Conclusion</h2>
+<p>Mastering PBR texturing is essential for creating believable real-time 3D content. The workflow from Substance Painter to Unity becomes second nature with practice, and the results speak for themselves—photorealistic materials that perform well even on mobile VR platforms.</p>
+<p>The key is understanding the physical principles behind PBR, then using that knowledge to inform your artistic decisions in Substance Painter and technical implementation in Unity.</p>
+<hr>
+<p><em>Want to see these techniques in action? Check out my portfolio projects showcasing production-ready PBR assets.</em></p>
+        </div>
+        <nav class="reader-nav" aria-label="More articles">
+          <a class="inline-link" href="spatial-ui-design-vr.html">Next: Designing Intuitive Spatial UI for VR →</a>
+          <a class="inline-link" href="index.html#contact">Discuss a project ↗</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer wrap mono">
+    <span>© <span data-year>2026</span> AHMED ALHADIM</span>
+    <span>CAIRO, EGYPT</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

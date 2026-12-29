@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/articles.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/forsaken-gate.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/handball-vr-pro.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/ramal-park.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/virtual-science-laboratories.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/taj-mahal-virtual-tour.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/honda-s800.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/pharaonic-treasure.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/vr-interior-visualization.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/statue-of-liberty.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/promix-commercial.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/leaning-tower-of-pisa.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/nakhal-fort.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://alhadim-xr-portfolio.vercel.app/vr-survival-training.html</loc><lastmod>2026-12-17</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/home.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/forsaken-gate.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/forsaken-gate.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/handball-vr-pro.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/handball-vr-pro.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/remal-park.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/remal-park.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/virtual-science-laboratories.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/virtual-science-laboratories.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/taj-mahal-virtual-tour.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/taj-mahal-virtual-tour.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/honda-s800.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/honda-s800.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/pharaonic-treasure.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/pharaonic-treasure.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/vr-interior-visualization.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/vr-interior-visualization.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/statue-of-liberty.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/statue-of-liberty.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/promix-commercial.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/promix-commercial.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/leaning-tower-of-pisa.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/leaning-tower-of-pisa.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/nakhal-fort.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/nakhal-fort.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/vr-survival-training.html</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://alhadim-xr-portfolio.vercel.app/assets/og/vr-survival-training.jpg</image:loc></image:image></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/articles.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/optimizing-vr-meta-quest-2.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/pbr-texturing-workflow-substance-unity.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/spatial-ui-design-vr.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/unity-vs-unreal-vr-development.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alhadim-xr-portfolio.vercel.app/lod-systems-vr-performance.html</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>

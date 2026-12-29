@@ -4,6 +4,13 @@
    artwork presentation, calm tactile motion, zero SaaS box clutter.
    ========================================================================== */
 
+/* Self-hosted fonts (no third-party requests) */
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap; src: url('assets/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; font-display: swap; src: url('assets/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('assets/fonts/manrope-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('assets/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+
 :root {
   /* Unified Obsidian Palette */
   --bg: #08090c;
@@ -128,14 +135,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .muted { color: var(--muted); }
 
 /* Understated, dignified placeholder marker (no loud orange boxes) */
-.todo-note {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  border-bottom: 1px dashed var(--rule-strong);
-  padding-bottom: 1px;
-}
 
 .section-pad { padding-block: clamp(88px, 10.5vw, 156px); }
 
@@ -1230,7 +1229,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: rgba(244, 244, 242, 0.28);
+  color: rgba(244, 244, 242, 0.42);
   white-space: nowrap;
   transition: color var(--dur-fast);
 }
@@ -1238,18 +1237,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .marquee-sep { color: var(--accent); opacity: 0.45; font-size: 0.8rem; }
 @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-.endorsement-placeholder {
-  margin-top: 36px;
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
 
 /* ==========================================================================
    07 CONTACT & FOOTER
@@ -1973,22 +1960,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   white-space: nowrap;
 }
 
-/* Editorial Article Reader Modal */
-.reader-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 390;
-  background: rgba(6, 7, 10, 0.96);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  overflow-y: auto;
-  padding: clamp(24px, 5vw, 64px) var(--wrap-pad);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 280ms var(--ease-out), visibility 280ms;
-}
-
-.reader-modal.is-open { opacity: 1; visibility: visible; }
+/* Editorial Article Page */
+.article-page { padding: calc(var(--header-h) + clamp(32px, 6vw, 72px)) var(--wrap-pad) clamp(56px, 8vw, 110px); }
 
 .reader-inner {
   width: min(100%, 780px);
@@ -2021,7 +1994,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   border-bottom: 1px solid var(--rule);
 }
 
-.reader-body h3 {
+.reader-body h2 {
+  line-height: 1.05;
   font-family: var(--font-display);
   font-size: 1.9rem;
   text-transform: uppercase;
@@ -2035,6 +2009,25 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 1.72;
   color: var(--ink-soft);
 }
+
+.reader-body ul, .reader-body ol { margin: 0 0 20px; padding-left: 1.2em; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.68; }
+.reader-body ul { list-style: disc; }
+.reader-body ol { list-style: decimal; }
+.reader-body li { margin-bottom: 8px; }
+.reader-body li::marker { color: var(--accent); }
+.reader-body pre { overflow-x: auto; padding: 16px; border: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.84rem; }
+.reader-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); }
+
+/* Skills & Credentials */
+.credentials-section { background: var(--bg-soft); border-bottom: 1px solid var(--rule); }
+.credential-head { margin: clamp(40px, 5vw, 64px) 0 16px; color: var(--accent); font-weight: 500; }
+.timeline-row.is-skill { grid-template-columns: minmax(200px, 1fr) minmax(0, 2.4fr); }
+
+.role-link { transition: color var(--dur-fast); }
+.role-link:hover { color: var(--accent-bright); }
+
+/* 404 */
+.not-found { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 20px; }
 
 /* Smooth Scroll Reveals */
 .reveal {
@@ -2067,6 +2060,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .pipeline-desc, .pipeline-deliverable { grid-column: 2; text-align: left; }
   .timeline-row { grid-template-columns: 140px 1fr; gap: 6px 20px; }
   .timeline-org, .timeline-outcome { grid-column: 2; }
+  .timeline-row.is-skill { grid-template-columns: 1fr; }
+  .timeline-row.is-skill .timeline-org { grid-column: 1; }
   .contact-grid, .cinema-hero-bottom, .story-two-col { grid-template-columns: 1fr; }
   .article-row { grid-template-columns: 56px 1fr; gap: 8px 18px; }
   .article-excerpt, .article-meta { grid-column: 2; align-items: flex-start; }
@@ -2104,5 +2099,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .kpi-item { padding: 20px 14px; }
   .timeline-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 6px; }
   .timeline-org, .timeline-outcome { grid-column: 1; }
+  .timeline-row.is-skill { grid-template-columns: 1fr; }
   .site-footer { flex-direction: column; align-items: flex-start; }
+}
+
+/* Comfortable touch targets without changing the visual size */
+@media (pointer: coarse) {
+  .menu-toggle, .mode-option, .hero-scroll, .inline-link, .filter-btn, .back-link, .site-footer a { position: relative; }
+  .menu-toggle::after, .mode-option::after, .hero-scroll::after, .inline-link::after, .filter-btn::after, .site-footer a::after { content: ''; position: absolute; inset: -12px -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
 }

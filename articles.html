@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08090c">
   <meta name="robots" content="index, follow">
-  <title>Articles &amp; Technical Notes — Ahmed Alhadim</title>
+  <title>XR &amp; 3D Articles: Unity, VR, PBR, LOD | Ahmed Alhadim</title>
   <meta name="description" content="Articles and technical notes by Ahmed Alhadim on XR environments, Unity URP pipelines, real-time 3D optimization, and art direction.">
   <link rel="canonical" href="https://alhadim-xr-portfolio.vercel.app/articles.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ahmed Alhadim">
   <meta property="og:title" content="Articles &amp; Technical Notes — Ahmed Alhadim">
   <meta property="og:description" content="Writing on XR spatial design, Unity URP real-time pipelines, and 3D art leadership.">
-  <meta property="og:image" content="assets/blue-portal.jpg">
+  <meta property="og:url" content="https://alhadim-xr-portfolio.vercel.app/articles.html">
+  <meta property="og:image" content="https://alhadim-xr-portfolio.vercel.app/assets/og/home.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Articles &amp; Technical Notes — Ahmed Alhadim">
   <meta name="twitter:description" content="Writing on XR spatial design, Unity URP real-time pipelines, and 3D art leadership.">
-  <meta name="twitter:image" content="assets/blue-portal.jpg">
+  <meta name="twitter:image" content="https://alhadim-xr-portfolio.vercel.app/assets/og/home.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -26,17 +27,17 @@
     "author": {
       "@type": "Person",
       "name": "Ahmed Alhadim",
-      "jobTitle": "3D Art Manager, XR Designer & Technical Art Lead"
+      "jobTitle": "Senior 3D Artist, XR Designer & 3D Team Lead"
     }
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/alhadim-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <noscript><style>.preloader{display:none}.reveal,.mask-line>span{opacity:1!important;transform:none!important}</style></noscript>
   <script defer src="site-config.js"></script>
-  <script defer src="articles-data.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -80,26 +81,44 @@
             <button type="button" class="filter-btn" data-article-filter="direction" aria-pressed="false">Art Direction</button>
             <button type="button" class="filter-btn" data-article-filter="pipeline" aria-pressed="false">Pipeline &amp; URP</button>
           </div>
-          <span class="mono muted">CLICK ANY ENTRY TO READ</span>
+          <span class="mono muted">5 ARTICLES</span>
         </div>
 
-        <div class="article-list" id="article-list" data-article-list></div>
+        <div class="article-list" id="article-list">
+          <a class="article-row" href="optimizing-vr-meta-quest-2.html" data-article-category="xr">
+            <span class="article-num mono">01</span>
+            <h2 class="article-title">Optimizing VR Experiences for Meta Quest 2: Performance Best Practices</h2>
+            <span class="article-excerpt">Learn essential optimization techniques to achieve smooth 72Hz performance on Meta Quest 2, from draw call reduction to texture compression strategies.</span>
+            <span class="article-meta mono"><span>VR Development</span><span>8 min read ↗</span></span>
+          </a>
+          <a class="article-row" href="pbr-texturing-workflow-substance-unity.html" data-article-category="direction">
+            <span class="article-num mono">02</span>
+            <h2 class="article-title">PBR Texturing Workflow for Real-Time 3D: From Substance Painter to Unity</h2>
+            <span class="article-excerpt">A complete guide to creating photorealistic PBR materials in Substance Painter and implementing them efficiently in Unity for real-time rendering.</span>
+            <span class="article-meta mono"><span>3D Art</span><span>10 min read ↗</span></span>
+          </a>
+          <a class="article-row" href="spatial-ui-design-vr.html" data-article-category="xr">
+            <span class="article-num mono">03</span>
+            <h2 class="article-title">Designing Intuitive Spatial UI for VR Applications</h2>
+            <span class="article-excerpt">Best practices for creating comfortable, accessible, and intuitive user interfaces in virtual reality environments.</span>
+            <span class="article-meta mono"><span>XR Design</span><span>12 min read ↗</span></span>
+          </a>
+          <a class="article-row" href="unity-vs-unreal-vr-development.html" data-article-category="pipeline">
+            <span class="article-num mono">04</span>
+            <h2 class="article-title">Unity vs Unreal Engine for VR Development: A Practical Comparison</h2>
+            <span class="article-excerpt">An in-depth comparison of Unity and Unreal Engine for VR development, based on real-world production experience.</span>
+            <span class="article-meta mono"><span>VR Development</span><span>11 min read ↗</span></span>
+          </a>
+          <a class="article-row" href="lod-systems-vr-performance.html" data-article-category="pipeline">
+            <span class="article-num mono">05</span>
+            <h2 class="article-title">Level of Detail (LOD) Systems for VR: Maintaining Performance Without Sacrificing Quality</h2>
+            <span class="article-excerpt">Implementing effective LOD systems to maintain high frame rates in VR while preserving visual quality.</span>
+            <span class="article-meta mono"><span>Optimization</span><span>9 min read ↗</span></span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
-
-  <!-- Full-Screen Editorial Article Reader Modal -->
-  <div class="reader-modal" id="reader-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="reader-title">
-    <div class="reader-inner">
-      <div class="reader-top">
-        <span class="mono muted" data-reader-kicker>01 / XR &amp; SPATIAL</span>
-        <button type="button" class="lightbox-close" data-reader-close>Close ×</button>
-      </div>
-      <h2 id="reader-title" class="reader-title display" data-reader-title>Article Title</h2>
-      <div class="reader-meta-line mono" data-reader-meta></div>
-      <div class="reader-body" data-reader-body></div>
-    </div>
-  </div>
 
   <footer class="site-footer wrap mono">
     <span>© <span data-year>2026</span> AHMED ALHADIM</span>

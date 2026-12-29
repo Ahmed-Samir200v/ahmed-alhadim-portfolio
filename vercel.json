@@ -8,16 +8,64 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
       ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ramal-park.html",
+      "destination": "/remal-park.html",
+      "permanent": true
+    },
+    {
+      "source": "/assets/Ahmed_Alhadim_3D_Artist.pdf",
+      "destination": "/assets/Ahmed_Alhadim_Senior_3D_Artist_XR_CV.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/articles.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/articles.html",
+      "permanent": true
+    },
+    {
+      "source": "/project/:slug",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

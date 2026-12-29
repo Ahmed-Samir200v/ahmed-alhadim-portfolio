@@ -1,6 +1,15 @@
 (() => {
   const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.getElementById('hero');
+
+  // Load the 800px variant when the slot is small enough, the full file otherwise
+  const setImage = (img, src) => {
+    const needed = (img.clientWidth || 800) * Math.min(window.devicePixelRatio || 1, 2);
+    img.removeAttribute('srcset');
+    img.src = needed <= 800 ? src.replace(/\.webp$/, '-800.webp') : src;
+  };
+  const thumb = (src) => src.replace(/\.webp$/, '-800.webp');
 
   const triggerHeroReady = () => {
     requestAnimationFrame(() => {
@@ -12,7 +21,16 @@
      0. MINIMAL PRELOADER (Fast, Skippable, Triggers Kinetic Hero Reveal)
      ======================================================================== */
   const preloader = document.getElementById('preloader');
-  if (preloader) {
+  let introSeen = reducedMotion;
+  try {
+    introSeen = introSeen || sessionStorage.getItem('introSeen') === '1';
+    sessionStorage.setItem('introSeen', '1');
+  } catch { /* storage can be blocked: just play the intro */ }
+
+  if (preloader && introSeen) {
+    preloader.remove();
+    triggerHeroReady();
+  } else if (preloader) {
     const numEl = preloader.querySelector('[data-preloader-num]');
     const fillEl = preloader.querySelector('[data-preloader-fill]');
     const skipBtn = preloader.querySelector('[data-preloader-skip]');
@@ -24,7 +42,7 @@
     };
 
     const start = performance.now();
-    const duration = 760;
+    const duration = 480;
     let cancelled = false;
 
     skipBtn?.addEventListener('click', () => {
@@ -56,7 +74,7 @@
   const wordmark = document.querySelector('.wordmark');
   const vertexName = document.querySelector('[data-vertex-text]');
 
-  if (vertexName) {
+  if (vertexName && !reducedMotion) {
     const original = vertexName.getAttribute('data-vertex-text') || 'AHMED ALHADIM';
     const pixelGlyphs = ['░', '▒', '▓', '┼', '◆', '▪', '▫', '0', '1', 'X', 'V'];
     let decodeRaf = null;
@@ -211,6 +229,8 @@
     };
 
     let t = 0;
+    let heroVisible = true;
+    let frameId = 0;
     const render = () => {
       t += 0.0085;
       ctx.clearRect(0, 0, width, height);
@@ -331,9 +351,17 @@
         ctx.stroke();
       });
 
-      requestAnimationFrame(render);
+      frameId = heroVisible && !reducedMotion ? requestAnimationFrame(render) : 0;
     };
-    requestAnimationFrame(render);
+    frameId = requestAnimationFrame(render);
+
+    // Stop drawing while the hero is off screen (saves CPU and battery)
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+        if (heroVisible && !frameId) frameId = requestAnimationFrame(render);
+      }).observe(canvas);
+    }
   }
 
   /* ========================================================================
@@ -372,7 +400,7 @@
   /* ========================================================================
      4. XR RETICLE CUSTOM CURSOR & CARD SPOTLIGHT TRACKING
      ======================================================================== */
-  if (finePointer) {
+  if (finePointer && !reducedMotion) {
     const cursor = document.createElement('div');
     cursor.className = 'xr-cursor';
     cursor.setAttribute('aria-hidden', 'true');
@@ -425,7 +453,7 @@
         <div class="menu-inner wrap">
           <div class="menu-caption mono">
             <span class="menu-caption-left"><i class="square"></i> INDEX</span>
-            <span>AHMED ALHADIM — XR DESIGNER &amp; 3D ART LEAD</span>
+            <span>AHMED ALHADIM — SENIOR 3D ARTIST &amp; XR DESIGNER</span>
           </div>
           <nav class="menu-links" aria-label="Full index">
             <a href="index.html#work"><span class="menu-row-left"><small>01</small><strong>Work (13)</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
@@ -433,12 +461,13 @@
             <a href="articles.html"><span class="menu-row-left"><small>03</small><strong>Articles</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
             <a href="index.html#process"><span class="menu-row-left"><small>04</small><strong>Pipeline</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
             <a href="index.html#experience"><span class="menu-row-left"><small>05</small><strong>Experience</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
-            <a href="index.html#contact"><span class="menu-row-left"><small>06</small><strong>Contact</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
+            <a href="index.html#skills"><span class="menu-row-left"><small>06</small><strong>Skills</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
+            <a href="index.html#contact"><span class="menu-row-left"><small>07</small><strong>Contact</strong></span><span class="menu-arrow" aria-hidden="true">→</span></a>
           </nav>
           <div class="menu-bottom">
             <a class="menu-email" href="mailto:alhadim.xr@gmail.com">alhadim.xr@gmail.com ↗</a>
             <div class="menu-externals">
-              <a href="assets/Ahmed_Alhadim_3D_Artist.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>
+              <a href="assets/Ahmed_Alhadim_Senior_3D_Artist_XR_CV.pdf" target="_blank" rel="noopener noreferrer">Resume PDF ↗</a>
               <a href="https://www.linkedin.com/in/ahmed-alhadim-01a59b157" data-social="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
               <a href="https://www.behance.net/ahmedalhadim" data-social="behance" target="_blank" rel="noopener noreferrer">Behance ↗</a>
               <a href="https://www.artstation.com/ahmedalhadim" data-social="artstation" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
@@ -535,7 +564,7 @@
         </div>
         <div class="lightbox-stage" data-lb-stage>
           <button type="button" class="lightbox-nav prev" data-lb-prev aria-label="Previous frame">←</button>
-          <img src="assets/blue-portal.jpg" alt="" data-lb-img>
+          <img src="assets/blue-portal-800.webp" alt="" data-lb-img>
           <button type="button" class="lightbox-nav next" data-lb-next aria-label="Next frame">→</button>
         </div>
         <div class="lightbox-bottom">
@@ -592,7 +621,7 @@
     if (lbStudy && href) lbStudy.setAttribute('href', href);
     if (lbThumbs) {
       lbThumbs.innerHTML = frames
-        .map((f, i) => `<button type="button" class="lightbox-thumb${i === startIdx ? ' is-active' : ''}" data-lb-idx="${i}" aria-label="${f.label}"><img src="${f.src}" alt=""></button>`)
+        .map((f, i) => `<button type="button" class="lightbox-thumb${i === startIdx ? ' is-active' : ''}" data-lb-idx="${i}" aria-label="${f.label}"><img src="${thumb(f.src)}" alt="" width="800" height="450" loading="lazy"></button>`)
         .join('');
       lbThumbs.querySelectorAll('[data-lb-idx]').forEach((b) => {
         b.addEventListener('click', () => renderLightboxFrame(Number(b.dataset.lbIdx)));
@@ -646,7 +675,7 @@
       if (!frames.length || idx === currentIdx) return;
       currentIdx = idx;
       const frame = frames[idx];
-      if (img && frame.src) img.src = frame.src;
+      if (img && frame.src) setImage(img, frame.src);
       if (label && frame.label) label.textContent = frame.label;
       segs.forEach((s, i) => s.classList.toggle('is-active', i === idx));
     };
@@ -694,7 +723,7 @@
       row.addEventListener('pointerenter', (e) => {
         const src = row.getAttribute('data-preview-src');
         const lbl = row.getAttribute('data-preview-label');
-        if (cursorPreviewImg && src) cursorPreviewImg.src = src;
+        if (cursorPreviewImg && src) cursorPreviewImg.src = thumb(src);
         if (cursorPreviewLabel && lbl) cursorPreviewLabel.textContent = lbl;
         tx = e.clientX; ty = e.clientY;
         if (!visible) { px = tx; py = ty; visible = true; }
@@ -735,14 +764,6 @@
       if (copyStatus) copyStatus.textContent = 'Opened Mail';
     }
     setTimeout(() => { if (copyStatus) copyStatus.textContent = 'Copy'; }, 2200);
-  });
-
-  const resumeBtn = document.querySelector('[data-resume-todo]');
-  resumeBtn?.addEventListener('click', (e) => {
-    e.preventDefault();
-    const orig = resumeBtn.innerHTML;
-    resumeBtn.textContent = 'Add CV PDF to site/assets/ first';
-    setTimeout(() => { resumeBtn.innerHTML = orig; }, 2600);
   });
 
   document.querySelectorAll('[data-year]').forEach((n) => { n.textContent = String(new Date().getFullYear()); });
@@ -822,14 +843,14 @@
     const reelTitle = reelRoot.getAttribute('data-reel-title') || 'Project Study';
 
     let current = 0;
-    let playing = true;
+    let playing = !reducedMotion;
     let elapsed = 0;
     const DURATION = 4200;
     let lastTs = performance.now();
 
     if (stripEl && frames.length) {
       stripEl.innerHTML = frames
-        .map((f, i) => `<button type="button" class="reel-thumb${i === 0 ? ' is-active' : ''}" data-thumb-idx="${i}" aria-label="${f.label}"><img src="${f.src}" alt=""></button>`)
+        .map((f, i) => `<button type="button" class="reel-thumb${i === 0 ? ' is-active' : ''}" data-thumb-idx="${i}" aria-label="${f.label}"><img src="${thumb(f.src)}" alt="" width="800" height="450" loading="lazy"></button>`)
         .join('');
     }
     const thumbs = stripEl ? [...stripEl.querySelectorAll('.reel-thumb')] : [];
@@ -841,7 +862,7 @@
       const f = frames[current];
 
       const apply = () => {
-        if (imgEl) { imgEl.src = f.src; imgEl.alt = f.label || ''; }
+        if (imgEl) { setImage(imgEl, f.src); imgEl.alt = f.label || ''; }
         if (counterEl) counterEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(frames.length).padStart(2, '0')}`;
         if (captionEl) captionEl.textContent = f.label || '';
         thumbs.forEach((t, i) => t.classList.toggle('is-active', i === current));
@@ -936,75 +957,20 @@
     });
   });
 
-  // Articles Page Renderer & Full-Screen Editorial Reader Modal
-  const articleList = document.querySelector('[data-article-list]');
-  const readerModal = document.getElementById('reader-modal');
-  if (articleList && Array.isArray(window.ALHADIM_ARTICLES)) {
-    const articles = window.ALHADIM_ARTICLES;
-    const rKicker = readerModal?.querySelector('[data-reader-kicker]');
-    const rTitle = readerModal?.querySelector('[data-reader-title]');
-    const rMeta = readerModal?.querySelector('[data-reader-meta]');
-    const rBody = readerModal?.querySelector('[data-reader-body]');
-
-    const openArticle = (art) => {
-      if (!readerModal) return;
-      if (rKicker) rKicker.textContent = `${art.num} / ${art.categoryLabel} · ${art.status}`;
-      if (rTitle) rTitle.textContent = art.title;
-      if (rMeta) rMeta.innerHTML = `<span>${art.date}</span><span>·</span><span>${art.readTime}</span>`;
-      if (rBody) {
-        rBody.innerHTML = art.sections
-          .map((s) => `<h3>${s.heading}</h3><p>${s.body}</p>`)
-          .join('');
-      }
-      readerModal.classList.add('is-open');
-      readerModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    };
-
-    const closeArticle = () => {
-      if (!readerModal?.classList.contains('is-open')) return;
-      readerModal.classList.remove('is-open');
-      readerModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    };
-
-    readerModal?.querySelector('[data-reader-close]')?.addEventListener('click', closeArticle);
-    readerModal?.addEventListener('click', (e) => { if (e.target === readerModal) closeArticle(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeArticle(); });
-
-    const renderArticles = (filter = 'all') => {
-      const filtered = filter === 'all' ? articles : articles.filter((a) => a.category === filter);
-      articleList.innerHTML = filtered
-        .map(
-          (a) => `<button type="button" class="article-row" data-article-id="${a.id}">
-            <span class="article-num mono">${a.num}</span>
-            <span class="article-title">${a.title}</span>
-            <p class="article-excerpt">${a.excerpt}</p>
-            <span class="article-meta mono"><span>${a.categoryLabel}</span><span>${a.status} ↗</span></span>
-          </button>`
-        )
-        .join('');
-      articleList.querySelectorAll('[data-article-id]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const found = articles.find((a) => a.id === btn.dataset.articleId);
-          if (found) openArticle(found);
-        });
+  // Articles: filter the static list (rows are real links to article pages)
+  const articleRows = document.querySelectorAll('[data-article-category]');
+  document.querySelectorAll('[data-article-filter]').forEach((btn, _, all) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-article-filter') || 'all';
+      all.forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
       });
-    };
-
-    document.querySelectorAll('[data-article-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const cat = btn.getAttribute('data-article-filter') || 'all';
-        document.querySelectorAll('[data-article-filter]').forEach((b) => {
-          b.classList.toggle('is-active', b === btn);
-          b.setAttribute('aria-pressed', String(b === btn));
-        });
-        renderArticles(cat);
+      articleRows.forEach((row) => {
+        row.hidden = cat !== 'all' && row.getAttribute('data-article-category') !== cat;
       });
     });
-
-    renderArticles('all');
-  }
+  });
 
   let ticking = false;
   const paintScroll = () => {
