@@ -1,6 +1,5 @@
 (() => {
   const finePointer = window.matchMedia('(pointer: fine)').matches;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hero = document.getElementById('hero');
 
   // Load the 800px variant when the slot is small enough, the full file otherwise
@@ -21,16 +20,7 @@
      0. MINIMAL PRELOADER (Fast, Skippable, Triggers Kinetic Hero Reveal)
      ======================================================================== */
   const preloader = document.getElementById('preloader');
-  let introSeen = reducedMotion;
-  try {
-    introSeen = introSeen || sessionStorage.getItem('introSeen') === '1';
-    sessionStorage.setItem('introSeen', '1');
-  } catch { /* storage can be blocked: just play the intro */ }
-
-  if (preloader && introSeen) {
-    preloader.remove();
-    triggerHeroReady();
-  } else if (preloader) {
+  if (preloader) {
     const numEl = preloader.querySelector('[data-preloader-num]');
     const fillEl = preloader.querySelector('[data-preloader-fill]');
     const skipBtn = preloader.querySelector('[data-preloader-skip]');
@@ -42,7 +32,7 @@
     };
 
     const start = performance.now();
-    const duration = 480;
+    const duration = 760;
     let cancelled = false;
 
     skipBtn?.addEventListener('click', () => {
@@ -74,7 +64,7 @@
   const wordmark = document.querySelector('.wordmark');
   const vertexName = document.querySelector('[data-vertex-text]');
 
-  if (vertexName && !reducedMotion) {
+  if (vertexName) {
     const original = vertexName.getAttribute('data-vertex-text') || 'AHMED ALHADIM';
     const pixelGlyphs = ['░', '▒', '▓', '┼', '◆', '▪', '▫', '0', '1', 'X', 'V'];
     let decodeRaf = null;
@@ -351,7 +341,7 @@
         ctx.stroke();
       });
 
-      frameId = heroVisible && !reducedMotion ? requestAnimationFrame(render) : 0;
+      frameId = heroVisible ? requestAnimationFrame(render) : 0;
     };
     frameId = requestAnimationFrame(render);
 
@@ -400,7 +390,7 @@
   /* ========================================================================
      4. XR RETICLE CUSTOM CURSOR & CARD SPOTLIGHT TRACKING
      ======================================================================== */
-  if (finePointer && !reducedMotion) {
+  if (finePointer) {
     const cursor = document.createElement('div');
     cursor.className = 'xr-cursor';
     cursor.setAttribute('aria-hidden', 'true');
@@ -843,7 +833,7 @@
     const reelTitle = reelRoot.getAttribute('data-reel-title') || 'Project Study';
 
     let current = 0;
-    let playing = !reducedMotion;
+    let playing = true;
     let elapsed = 0;
     const DURATION = 4200;
     let lastTs = performance.now();

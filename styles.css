@@ -2108,8 +2108,3 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .menu-toggle, .mode-option, .hero-scroll, .inline-link, .filter-btn, .back-link, .site-footer a { position: relative; }
   .menu-toggle::after, .mode-option::after, .hero-scroll::after, .inline-link::after, .filter-btn::after, .site-footer a::after { content: ''; position: absolute; inset: -12px -4px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
-}
